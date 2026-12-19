@@ -34,3 +34,23 @@ to the current m1n1 tree and completed the ARM64 build.
 The compiler is happy. The iPad has not been consulted yet.
 
 [Full research notes](docs/research/2026-12-19-psci-build.md)
+
+## 2026-12-19 — DFU Was Not the Actual Problem
+
+A closer look at the Orchard runtime log revealed
+that the device was correctly detected in DFU mode.
+
+Palera1n progressed through the checkm8 reset,
+setup and trigger stages and sent the Pongo image.
+
+The device subsequently appeared in Recovery mode
+instead of the expected Pongo environment.
+
+There is still no evidence that our experimental
+m1n1 code executed.
+
+The next test uses the iBSS route with the
+custom Mach-O build to isolate the boot transport.
+
+No reason to rewrite the damn bootloader
+before we have actually managed to execute it.
