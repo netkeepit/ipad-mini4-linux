@@ -102,3 +102,20 @@ what went wrong, and why I kept digging.
 
 - [Read the engineering journal](JOURNAL.md)
 - [How it all started](docs/origin-story.md)
+
+## Source Code and Research
+
+This repository contains actual source modifications,
+kernel configurations, and experimental environments.
+
+- [Kernel configuration](configs/ipad-j96.config)
+- [Experimental patches](patches/)
+- [Upstream source revisions](docs/upstream-revisions.md)
+- [RAM-only kexec experiment](experiments/asp-kexec-ram/)
+
+Working features, experimental changes, and failed
+approaches are documented separately.
+
+The goal is reproducible engineering research,
+not just a collection of screenshots showing
+that Linux boots on an iPad.
