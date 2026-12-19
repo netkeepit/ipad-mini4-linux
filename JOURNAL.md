@@ -54,3 +54,32 @@ custom Mach-O build to isolate the boot transport.
 
 No reason to rewrite the damn bootloader
 before we have actually managed to execute it.
+
+## 2026-12-19 — Holy Shit, Our Bootloader Actually Boots
+
+After the unsuccessful Pongo boot attempts, I switched
+to the iBSS route and used the custom Mach-O build.
+
+This time, the entire boot sequence completed:
+
+- BootROM entry through gaster
+- Patched iBSS
+- Patched iBEC
+- Device tree and trust cache transfer
+- Custom m1n1 execution
+- USB proxy available
+
+Total execution time: 32.6 seconds.
+Device work: 11.1 seconds.
+
+Experimental m1n1 commit: 6b82901c.
+
+The custom bootloader now runs on physical Apple A8 hardware.
+
+PSCI remains disabled. No Linux payload was launched.
+Initial EL3 entry and resident PSCI are still unverified.
+
+Apparently, the compiler wasn't lying after all.
+
+Next step: interrogate the running bootloader and find
+out which exception level Apple actually handed us.
