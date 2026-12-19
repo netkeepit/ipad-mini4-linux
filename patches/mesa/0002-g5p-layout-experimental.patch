@@ -1,0 +1,50 @@
+diff --git a/src/imagination/vulkan/pvr_arch_g5p.c b/src/imagination/vulkan/pvr_arch_g5p.c
+index 3bb9554d261..82e6cce3f14 100644
+--- a/src/imagination/vulkan/pvr_arch_g5p.c
++++ b/src/imagination/vulkan/pvr_arch_g5p.c
+@@ -1693,7 +1693,7 @@ PVR_PER_ARCH(g5p_job_init)(struct pvr_cmd_buffer *cmd_buffer, struct pvr_sub_cmd
+        * refused and the frame never drawn. */
+       /* one twiddled R8 target: Apple's R8 load program (a8-passcap r8_load), the same three uploads. A linear R8
+        * target and RG8 are not captured. */
+-      const bool r8 = f == VK_FORMAT_R8_UNORM && g->a8_narrow_halves == 1 && a8_load_twiddled && g5p_usc_g4p_r8_load;
++      const bool r8 = f == VK_FORMAT_R8_UNORM && g->a8_narrow_halves == 1 && g5p_usc_g4p_r8_load;
+       const bool rgba8 = f == VK_FORMAT_B8G8R8A8_UNORM || f == VK_FORMAT_B8G8R8A8_SRGB ||
+                          f == VK_FORMAT_R8G8B8A8_UNORM || f == VK_FORMAT_R8G8B8A8_SRGB ||
+                          f == VK_FORMAT_A8B8G8R8_SRGB_PACK32;
+diff --git a/src/imagination/vulkan/pvr_arch_g5p_layout.c b/src/imagination/vulkan/pvr_arch_g5p_layout.c
+index 349782a64af..56e926e17e6 100644
+--- a/src/imagination/vulkan/pvr_arch_g5p_layout.c
++++ b/src/imagination/vulkan/pvr_arch_g5p_layout.c
+@@ -86,8 +86,21 @@ g5p_surface_init(struct pvr_device *device, const struct pvr_transfer_cmd_surfac
+ 
+       if (addr < vma->dev_addr.addr || addr >= vma->dev_addr.addr + vma->size)
+          continue;
+-      if (!vma->bo->map && device->ws->ops->buffer_map(vma->bo, NULL) != VK_SUCCESS)
+-         break;
++      if (!vma->bo->map) {
++         VkResult map_result =
++            device->ws->ops->buffer_map(vma->bo, NULL);
++
++         if (map_result != VK_SUCCESS) {
++            simple_mtx_unlock(&device->g9p_vmas.lock);
++            return G5P_WHY(
++               "BO_MAP_FAILED addr=%#" PRIx64
++               " imported=%d shared=%d result=%d",
++               addr,
++               vma->bo->is_imported,
++               vma->bo->is_shared,
++               map_result);
++         }
++      }
+       out->base = (uint8_t *)vma->bo->map + vma->bo_offset + (addr - vma->dev_addr.addr);
+       out->available = vma->bo->size - vma->bo_offset - (addr - vma->dev_addr.addr);
+       break;
+@@ -108,7 +121,7 @@ g5p_surface_init(struct pvr_device *device, const struct pvr_transfer_cmd_surfac
+    out->aspects = s->g5p_aspect;
+    out->image_offset = s->g5p_image ? s->dev_addr.addr - pvr_image_addr_peek(s->g5p_image).addr - pvr_single_plane_const(s->g5p_image)->offset : 0;
+    if (!out->base)
+-      return G5P_WHY("no CPU mapping of a tracked memory binding covers %#" PRIx64, s->dev_addr.addr);
++      return G5P_WHY("VMA_NOT_FOUND addr=%#" PRIx64, s->dev_addr.addr);
+    return true;
+ }
+ 
