@@ -132,3 +132,15 @@ resident EL3 handler on physical J96 hardware.
 Next: let Linux talk to it.
 
 [Experimental report](docs/research/2026-12-19-smc-confirmed.md)
+
+## 2026-12-19 — Linux Finally Talks to EL3
+
+Linux booted with our experimental PSCI firmware.
+Both Apple A8 cores are online, using PSCI.
+
+The entire test environment runs from RAM.
+No NAND filesystems are mounted.
+
+Next: CPU hotplug and kexec.
+
+[Research report](docs/research/2026-12-19-linux-psci.md)
