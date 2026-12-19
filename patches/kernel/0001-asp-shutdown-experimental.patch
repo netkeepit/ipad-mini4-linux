@@ -1,0 +1,37 @@
+diff --git a/drivers/block/asp.c b/drivers/block/asp.c
+index f040a6d5c..545887f72 100644
+--- a/drivers/block/asp.c
++++ b/drivers/block/asp.c
+@@ -1572,6 +1572,23 @@ static const struct of_device_id apple_asp_of_match[] = {
+ };
+ MODULE_DEVICE_TABLE(of, apple_asp_of_match);
+ 
++
++/* Experimental shutdown path for warm reboot testing. */
++static void apple_asp_shutdown(struct platform_device *pdev)
++{
++	int ret;
++
++	dev_notice(&pdev->dev, "ASP shutdown: draining queues\n");
++
++	ret = apple_asp_suspend(&pdev->dev);
++	if (ret)
++		dev_err(&pdev->dev,
++			"ASP shutdown failed: %d\n", ret);
++	else
++		dev_notice(&pdev->dev,
++			   "ASP shutdown path complete\n");
++}
++
+ static struct platform_driver apple_asp_driver = {
+ 	.driver = {
+ 		.name = "apple-asp",
+@@ -1580,7 +1597,7 @@ static struct platform_driver apple_asp_driver = {
+ 	},
+ 	.probe = apple_asp_probe,
+ 	.remove = apple_asp_remove,
+-	.shutdown = apple_asp_remove,
++	.shutdown = apple_asp_shutdown,
+ };
+ 
+ module_platform_driver(apple_asp_driver);
