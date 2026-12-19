@@ -41,3 +41,4 @@ __pycache__/
 
 # Review existing root-level patches before publishing
 /*.patch
+/ipad-kernel.config
