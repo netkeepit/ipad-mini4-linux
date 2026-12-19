@@ -96,3 +96,25 @@ This is no longer just a successful compilation.
 We have a measurable hardware result.
 
 [Full experimental report](docs/research/2026-12-19-el3-confirmed.md)
+
+## 2026-12-19 — Flipping the PSCI Switch
+
+Live PSCI activation succeeded on physical Apple A8 J96.
+
+Called psci_configure("1") directly through the m1n1
+USB proxy, using symbols from the matching ELF.
+
+    Initial EL3 flag: 1
+    EL3 available:    1
+    PSCI requested:   1
+    PSCI active:      True
+
+The independent memory inspector confirmed the change.
+
+No reboot. No NAND writes. No CPU lifecycle operations.
+
+The switch is on. Now let's see if the damn thing
+actually answers an SMC call.
+
+PSCI activation is confirmed; EL3 service execution
+and Linux CPU lifecycle support remain unverified.
