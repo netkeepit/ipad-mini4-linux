@@ -155,3 +155,12 @@ after Stage 1 disconnected.
 No new DFU session. No host payload reload.
 
 [Research report](docs/research/2026-12-19-kexec-success.md)
+
+## 2026-12-19 — Apparently, EL3 Is Here to Stay
+
+Six successful CPU hotplug cycles after RAM-to-RAM kexec.
+
+The resident EL3 PSCI monitor remains operational
+after Linux kernel replacement.
+
+[Research report](docs/research/2026-12-19-post-kexec-hotplug.md)
