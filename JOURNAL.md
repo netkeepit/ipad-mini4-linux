@@ -83,3 +83,16 @@ Apparently, the compiler wasn't lying after all.
 
 Next step: interrogate the running bootloader and find
 out which exception level Apple actually handed us.
+
+## 2026-12-19 — Holy Shit, We Have EL3
+
+Initial EL3 entry confirmed on Apple A8 J96.
+
+Startup diagnostics and live RAM inspection agree.
+The custom m1n1 bootloader entered at EL3 and
+subsequently continued execution at EL1.
+
+This is no longer just a successful compilation.
+We have a measurable hardware result.
+
+[Full experimental report](docs/research/2026-12-19-el3-confirmed.md)
