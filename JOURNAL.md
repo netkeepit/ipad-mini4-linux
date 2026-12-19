@@ -144,3 +144,14 @@ No NAND filesystems are mounted.
 Next: CPU hotplug and kexec.
 
 [Research report](docs/research/2026-12-19-linux-psci.md)
+
+## 2026-12-19 — Holy Shit, It Rebooted
+
+Successful RAM-to-RAM kexec on Apple A8 J96.
+
+Stage 2 appeared on USB approximately 2.69 seconds
+after Stage 1 disconnected.
+
+No new DFU session. No host payload reload.
+
+[Research report](docs/research/2026-12-19-kexec-success.md)
