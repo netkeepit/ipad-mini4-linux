@@ -1,0 +1,43 @@
+# Independent upstream repositories
+/orchard-linux/
+/orchard-mesa/
+/orchard-m1n1/
+/orchard-data/
+/phosh/
+
+# Local research and backups
+/psci-research/
+/mesa-backup/
+/packages/
+/asp-kexec-ram/
+
+# Build artifacts
+*.o
+*.so
+*.deb
+*.bin
+*.img
+*.ipsw
+*.im4p
+*.elf
+*.macho
+*.dtb
+*.log
+
+# Local files and credentials
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pcap
+*.pcapng
+__pycache__/
+
+# Raw personal media
+*.mp4
+*.wav
+*.mov
+
+# Review existing root-level patches before publishing
+/*.patch
