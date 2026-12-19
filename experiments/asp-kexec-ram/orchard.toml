@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Adapted from Orchard Linux minimal-boot.
+# Modified by NetKeepIT on 2026-12-19 for J96 kexec research.
+
+name = "iPad ASP kexec test"
+
+[payload]
+modules = true
+transport = true
+firmware = false
+tools = ["dropbear", "dropbearkey", "orchard-warm-restart"]

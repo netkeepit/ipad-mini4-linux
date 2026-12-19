@@ -1,0 +1,41 @@
+The pear logo artwork is copyright © 2026 Henrik Klee, all rights
+reserved, and is not covered by the code licenses. "Orchard Linux" and the
+pear logo are trademarks of Henrik Klee; see TRADEMARKS.md.
+
+Default project license: GPL-2.0-or-later (LICENSE).
+Kernel sources and patches: existing per-file SPDX identifiers; GPL version 2 text in LICENSE.
+
+Selected T8010 SmartIO, DMA, SPI and touchscreen support in the J71b kernel
+patches and modules incorporates or adapts work by Paul Praschl (Pauli1Go):
+https://github.com/Pauli1Go/HoolockLinux
+Reference revision: d49ac41cb898881457a97bb3cd44b7d92ff50a8c.
+The J71b firmware startup sequence was adapted from the J172 implementation;
+firmware packet validation also follows Pauli1Go's makez2fw format:
+https://github.com/Pauli1Go/HoolockLinux-linux-firmware
+Reference revision: 944541e67b4c603df328c77d30093551de802c17.
+Original copyright notices and per-file licenses remain applicable. This is
+selective reuse and adaptation, not a replacement of the pinned base kernel.
+
+Legacy firmware extraction (src/orchard/apple/hfs.py, legacy_images.py,
+trx.py, sgx.py and ADC decoding in udif.py) adapts rzxvx's Project Cascadia
+rootfs-extract.py, trx-add-nvram.py, img3decrypt.py and extract-sgx-firmware.py:
+https://github.com/rzxvx/Project-Cascadia
+Reference workflow: c20b85ebb951; sources now under devices/a5/scripts.
+GPL version 2 (LICENSE). Adapted 2026-11-07: library interfaces, caller-supplied
+keys, indexed HFS lookup, validation and recipe integration. No Apple firmware
+or decryption keys are included.
+
+The external display's ALSA UCM profile (system/defaults/usr/share/alsa/ucm2:
+conf.d/apple-dispext, Orchard/dispext) is based on Paul Praschl's (Pauli1Go)
+a12z-linux rootfs configuration, MIT: https://github.com/Pauli1Go/a12z-linux
+Reference revision: 0fd8b5d.
+
+m1n1: Asahi Linux Contributors, MIT (LICENSES/m1n1.txt).
+Wireless regulatory database: LICENSES/wireless-regdb.txt.
+Pongo/libusb uploader: checkra1n team, MIT (LICENSES/Pongo.txt).
+Touch conversion (src/orchard/apple/z2fw.py): GPL-2.0-or-later. Packet layouts and Z2FW
+framing are informed by Corellium's Project Sandcastle and Paul Praschl's
+(Pauli1Go) makez2fw. convert_packets() and convert_mtfw() port makez2fw's
+Gen2 mtprops and MTFW HBPP item conversions (mtfw.c, makez2fw.c):
+https://github.com/Pauli1Go/HoolockLinux-linux-firmware
+Reference revision: 944541e67b4c603df328c77d30093551de802c17.
