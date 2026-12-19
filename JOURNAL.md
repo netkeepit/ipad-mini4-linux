@@ -118,3 +118,17 @@ actually answers an SMC call.
 
 PSCI activation is confirmed; EL3 service execution
 and Linux CPU lifecycle support remain unverified.
+
+## 2026-12-19 — Hello From EL3
+
+Our first real SMC round trip succeeded on Apple A8.
+
+PSCI_VERSION returned 0x00010000.
+The USB proxy survived and remained responsive.
+
+We now have a working discovery call into our own
+resident EL3 handler on physical J96 hardware.
+
+Next: let Linux talk to it.
+
+[Experimental report](docs/research/2026-12-19-smc-confirmed.md)
