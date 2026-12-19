@@ -25,3 +25,12 @@ hypotheses and unverified assumptions.
 This journey builds upon the work of Orchard Linux,
 Asahi Linux, HoolockLinux, Mesa, Phosh, and the
 wider open-source community.
+
+## 2026-12-19 — The Damn Thing Compiles
+
+Ported the experimental resident EL3 PSCI implementation
+to the current m1n1 tree and completed the ARM64 build.
+
+The compiler is happy. The iPad has not been consulted yet.
+
+[Full research notes](docs/research/2026-12-19-psci-build.md)
