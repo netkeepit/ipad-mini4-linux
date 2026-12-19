@@ -1,0 +1,15 @@
+diff --git a/src/monitor/monitor.c b/src/monitor/monitor.c
+index b595cc93..2dd75752 100644
+--- a/src/monitor/monitor.c
++++ b/src/monitor/monitor.c
+@@ -651,6 +651,10 @@ phosh_monitor_get_power_save_mode (PhoshMonitor *self)
+ PhoshMonitorConnectorType
+ phosh_monitor_connector_type_from_name (const char *name)
+ {
++  /* Apple iPad internal panel exposed through simpledrm */
++  if (g_strcmp0 (name, "Unknown-1") == 0)
++    return PHOSH_MONITOR_CONNECTOR_TYPE_DSI;
++
+   if (g_str_has_prefix (name, "LVDS-"))
+     return PHOSH_MONITOR_CONNECTOR_TYPE_LVDS;
+   else if (g_str_has_prefix (name, "HDMI-A-"))
