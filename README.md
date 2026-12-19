@@ -92,3 +92,13 @@ The tablet serves as a portable interface and sensor
 collection endpoint, while the backend infrastructure
 handles data aggregation, analytics, visualization,
 and storage.
+
+## Engineering Journal
+
+The technical documentation explains what works.
+
+The engineering journal explains how I got there,
+what went wrong, and why I kept digging.
+
+- [Read the engineering journal](JOURNAL.md)
+- [How it all started](docs/origin-story.md)

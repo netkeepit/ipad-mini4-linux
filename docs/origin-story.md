@@ -1,61 +1,71 @@
-# The Forgotten iPad
+# The Forgotten iPad: Well, That Escalated Quickly
 
-## How it started
+About six months ago, I got a locked iPad mini 4
+from my previous workplace.
 
-At my previous workplace, I was given a locked
-iPad mini 4. My colleagues knew that I enjoyed
-working with hardware and experimenting with
-technology, so the tablet ended up in my hands.
+People there knew I had a habit of messing with
+hardware that most reasonable people would
+simply throw away.
 
-For about six months, it remained untouched.
+Naturally, I took it.
 
-One day, my girlfriend accidentally discovered it.
-Knowing how much I enjoy working with technology,
-she asked why this piece of hardware was just
-sitting around doing nothing.
+And then did absolutely nothing with it for
+six months.
 
-Fair enough.
+One day, my girlfriend found it and asked
+something along the lines of:
 
-That conversation was the motivation I needed
-to finally do something with it.
+"You're supposed to be the tech genius around
+here. Why the hell is this thing just
+collecting dust?"
 
-## Beyond the original purpose
+Fair question.
 
-As a Linux and network infrastructure engineer,
-I was interested in more than simply restoring
-an old tablet to its original functionality.
+So I started messing with it.
 
-What if this device could become a portable
-Linux workstation?
+A 64-bit ARM processor. 2 GB of RAM.
+A decent display, cameras, sensors, Wi-Fi.
 
-What if it could serve as an infrastructure
-monitoring terminal, a network diagnostic tool,
-or an interface to my own services?
+Why should perfectly usable hardware become
+electronic waste just because its original
+software ecosystem has moved on?
 
-The Apple A8 is a 64-bit ARM processor, and
-the device has 2 GB of RAM. Despite its age,
-the hardware still has practical potential.
+I wasn't particularly interested in restoring
+iPadOS. I wanted Linux.
 
-The interesting part was finding a way to use it
-outside its original software ecosystem.
+Not a terminal emulator.
+Not a remote desktop.
+Actual Linux running natively on the hardware.
 
-## The engineering journey
+Thanks to the work of the Orchard Linux
+community, that became a reality.
 
-What began as curiosity gradually evolved into
-an investigation of native Linux, graphics drivers,
-hardware interfaces, power management, storage
-controllers, and Apple's boot architecture.
+Of course, getting Linux to boot was apparently
+not enough for me.
 
-This project is not intended to reinvent the
-work already done by the Orchard Linux community.
+Now I'm experimenting with PowerVR graphics
+acceleration, custom Mesa builds, kernel
+modifications, cameras, power management,
+storage controllers, and ARM boot architecture.
 
-Instead, it documents my own experiments,
-observations, contributions, and engineering
-decisions while building upon that work.
+The original idea was to turn the tablet into
+a portable infrastructure management terminal
+connected to my servers through WireGuard.
 
-Getting something to work is satisfying.
+The current situation involves reading bootloader
+source code and investigating why the damn thing
+still needs another computer to boot.
 
-Understanding why it works is even better.
+Well, that escalated quickly.
+
+This repository is where I'll document the journey:
+the working stuff, the broken stuff, the questionable
+ideas, the unexpected discoveries, and the occasional
+"why the hell did I do that?" moments.
+
+Because apparently, buying a normal Linux tablet
+would have been too easy.
 
 ---
+
 Artur / NetKeepIT
